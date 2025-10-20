@@ -102,10 +102,8 @@ class IdPropertyDescriptor:
         return obj._id
 
     def __set__(self, obj, val):
-        if self._serializer:
-            val = self._serializer(val)
         val = self._data_type.validate(val)
-        setattr(obj, self._name, val)
+        obj._id = val
 
 
 def default_id_serializer(val):
