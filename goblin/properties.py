@@ -153,11 +153,7 @@ class String(abc.DataType):
 
     def validate(self, val):
         if val is not None:
-            try:
-                return str(val)
-            except ValueError as e:
-                raise exception.ValidationError(
-                    'Not a valid string: {}'.format(val)) from e
+            pass
 
     def to_db(self, val=None):
         return super().to_db(val=val)
