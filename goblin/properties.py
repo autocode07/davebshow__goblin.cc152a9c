@@ -203,16 +203,37 @@ class Float(abc.DataType):
 
 class Boolean(abc.DataType):
     """Simple boolean datatype"""
+
     def validate(self, val):
-        try:
-            val = bool(val)
-        except ValueError:
-            raise exception.ValidationError(
-                "Not a valid boolean: {val}".format(val)) from e
-        return val
+        """TODO: Implement this function"""
+        if isinstance(val, bool):
+            return True
+        if isinstance(val, str):
+            return val.lower() in ('true', 'false', '1', '0')
+        if isinstance(val, int):
+            return val in (0, 1)
+        return False
 
     def to_db(self, val=None):
-        return super().to_db(val=val)
+        """TODO: Implement this function"""
+        if val is None:
+            return None
+        if isinstance(val, bool):
+            return 1 if val else 0
+        if isinstance(val, str):
+            return 1 if val.lower() in ('true', '1') else 0
+        if isinstance(val, int):
+            return 1 if val else 0
+        return 0
 
     def to_ogm(self, val):
-        return super().to_ogm(val)
+        """TODO: Implement this function"""
+        if val is None:
+            return None
+        if isinstance(val, bool):
+            return val
+        if isinstance(val, str):
+            return val.lower() in ('true', '1')
+        if isinstance(val, (int, float)):
+            return bool(val)
+        return bool(val)
