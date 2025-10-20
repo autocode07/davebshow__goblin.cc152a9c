@@ -195,6 +195,10 @@ class VertexProperty(Vertex, abc.BaseProperty):
         return self._val
 
     def setvalue(self, val):
+        """TODO: Implement this function"""
+        if val is not None:
+            val = self._data_type.validate_vertex_prop(
+                val, self._cardinality, self.__class__, self._data_type)
         self._val = val
 
     value = property(getvalue, setvalue)
