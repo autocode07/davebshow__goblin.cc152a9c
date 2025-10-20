@@ -108,7 +108,6 @@ class Edge(Element):
 
     def setsource(self, vertex):
         assert isinstance(vertex, Vertex) or vertex is None
-        self._source = vertex
 
     def delsource(self):
         del self._source
